@@ -3,6 +3,7 @@ package com.example.vkeducherniakapp.presentation.ui.appdetails
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.vkeducherniakapp.domain.model.SimilarApp
 import com.example.vkeducherniakapp.domain.usecase.GetAppDetailsUseCase
 import com.example.vkeducherniakapp.domain.usecase.GetSimilarAppsUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -14,6 +15,7 @@ import kotlinx.coroutines.channels.Channel.Factory.BUFFERED
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -26,6 +28,7 @@ class AppDetailsViewModel @Inject constructor(
     private val getSimilarAppsUseCase: GetSimilarAppsUseCase,
 ) : ViewModel() {
 
+    private val appId = "fa2e31b8-1234-4cf7-9914-108a170a1b01"
     private val _state = MutableStateFlow<AppDetailsState>(AppDetailsState.Loading)
     val state = _state.asStateFlow()
 
@@ -105,15 +108,7 @@ class AppDetailsViewModel @Inject constructor(
 
             try {
                 val similarApps = getSimilarAppsUseCase()
-                getAppDetailsUseCase("fa2e31b8-1234-4cf7-9914-108a170a1b01").collect { appDetails ->
-                    val currentState = _state.value
-                    _state.value = AppDetailsState.Content(
-                        appDetails = appDetails,
-                        similarApps = similarApps,
-                        descriptionCollapsed = (currentState as? AppDetailsState.Content)
-                            ?.descriptionCollapsed ?: false,
-                    )
-                }
+                observeAppDetails(appId, similarApps)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -122,4 +117,29 @@ class AppDetailsViewModel @Inject constructor(
             }
         }
     }
+
+    private suspend fun observeAppDetails(
+        id: String,
+        similarApps: List<SimilarApp>,
+    ) {
+        getAppDetailsUseCase(id)
+            .catch { e ->
+                if (e is CancellationException) throw e
+                Log.e("AppDetailsViewModel", "Failed to observe app details", e)
+                _state.value = AppDetailsState.Error
+            }
+            .collect { appDetails ->
+                _state.update { currentState ->
+                    val prevContent = currentState as? AppDetailsState.Content
+                    AppDetailsState.Content(
+                        appDetails = appDetails,
+                        similarApps = similarApps,
+                        descriptionCollapsed = prevContent?.descriptionCollapsed ?: false,
+                        installState = prevContent?.installState ?: InstallState.NotInstalled,
+                    )
+                }
+            }
+    }
+
+
 }
