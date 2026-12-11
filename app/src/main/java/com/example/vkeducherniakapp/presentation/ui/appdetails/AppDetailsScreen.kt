@@ -28,7 +28,6 @@ import com.example.vkeducherniakapp.domain.model.AppCategory
 import com.example.vkeducherniakapp.domain.model.AppDetails
 import com.example.vkeducherniakapp.domain.model.AppListItem
 import com.example.vkeducherniakapp.presentation.ui.theme.VkEduCherniakAppTheme
-import io.mmaltsev.vkeducation.presentation.appdetails.AppDetailsEvent
 
 @Composable
 fun AppDetailsScreen(
@@ -43,6 +42,7 @@ fun AppDetailsScreen(
 
     val context = LocalContext.current
     val underDevelopmentText = stringResource(R.string.under_development)
+    val notUpdateFavoritesText = stringResource(R.string.notUpdateFavorites)
 
     var descriptionCollapsed by remember { mutableStateOf(false) }
 
@@ -51,6 +51,9 @@ fun AppDetailsScreen(
             when (event) {
                 is AppDetailsEvent.UnderDevelopment -> {
                     Toast.makeText(context, underDevelopmentText, Toast.LENGTH_SHORT).show()
+                }
+                is AppDetailsEvent.WishlistError -> {
+                    Toast.makeText(context, notUpdateFavoritesText, Toast.LENGTH_SHORT).show()
                 }
             }
         }
@@ -69,7 +72,6 @@ fun AppDetailsScreen(
         is AppDetailsState.Content -> {
             val appDetails = currentState.appDetails
 
-            // --- ВСЯ ВАША ВЁРСТКА ТЕПЕРЬ ЗДЕСЬ ---
             Column(modifier) {
                 Toolbar(
                     onBackClick = onBackClick,
