@@ -26,5 +26,9 @@
     <string name="cancel">Отменить (%1$d%)</string>
     <string name="installed">Установлено</string>
     <string name="notUpdateFavorites">Не удалось обновить избранное</string>
+    <string name="back">Назад</string>
+    <string name="share">Поделиться\n</string>
+    <string name="wishlist_remove">Удалено из избранного</string>
+    <string name="wishlist_add">Добавлено в избранное</string>
 
 </resources>
