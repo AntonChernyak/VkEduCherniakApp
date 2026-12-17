@@ -1,4 +1,34 @@
 <resources>
     <string name="app_name">VkEduCherniakApp</string>
     <string name="app_icon">Application icon</string>
+
+    <string name="app_details_age">Возраст</string>
+    <string name="app_details_size">Размер</string>
+
+    <string name="install">Установить</string>
+
+    <string name="app_details_screenshots">Скриншоты</string>
+
+    <string name="app_details_description">Описание приложения</string>
+    <string name="app_details_read_more">Читать подробнее</string>
+
+    <string name="app_details_developer">Разработчик</string>
+
+    <string name="under_development">В процессе разработки</string>
+
+    <string name="app_details_error">Произошла непредвиденная ошибка</string>
+    <string name="app_details_error_refresh">Перезагрузить</string>
+    <string name="app_details_similar_apps">Вам может понравиться</string>
+    <string name="app_details_download">Скачать</string>
+    <string name="showcase">Витрина</string>
+
+    <string name="this_is_toolbar">ДА! Это тулбар, детка!</string>
+    <string name="cancel">Отменить (%1$d%)</string>
+    <string name="installed">Установлено</string>
+    <string name="notUpdateFavorites">Не удалось обновить избранное</string>
+    <string name="back">Назад</string>
+    <string name="share">Поделиться\n</string>
+    <string name="wishlist_remove">Удалено из избранного</string>
+    <string name="wishlist_add">Добавлено в избранное</string>
+
 </resources>
